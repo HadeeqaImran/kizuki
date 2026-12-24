@@ -1,0 +1,30 @@
+{
+  "name": "kizuki",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "application/frontend",
+    "application/mobile",
+    "application/backend",
+    "application/ml-service"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names frontend,mobile,backend,ml-service --prefix-colors green,cyan,blue,magenta \"npm run dev --workspace=@kizuki/frontend\" \"npm run dev --workspace=@kizuki/mobile\" \"npm run dev --workspace=@kizuki/backend\" \"npm run dev --workspace=@kizuki/ml-service\"",
+    "build": "npm run build --workspaces --if-present",
+    "start": "concurrently --kill-others-on-fail --names frontend,mobile,backend,ml-service --prefix-colors green,cyan,blue,magenta \"npm run start --workspace=@kizuki/frontend\" \"npm run start --workspace=@kizuki/mobile\" \"npm run start --workspace=@kizuki/backend\" \"npm run start --workspace=@kizuki/ml-service\"",
+    "web": "concurrently --kill-others --names backend,frontend \"npm run dev --workspace=@kizuki/backend\" \"npm run dev --workspace=@kizuki/frontend\"",
+    "preview": "concurrently --kill-others --names backend,frontend \"npm run start --workspace=@kizuki/backend\" \"npm run preview --workspace=@kizuki/frontend\"",
+    "check": "npm run check --workspaces --if-present",
+    "mobile": "npm run dev --workspace=@kizuki/mobile --",
+    "mobile:pods": "npm run pods --workspace=@kizuki/mobile",
+    "mobile:ios": "npm run ios --workspace=@kizuki/mobile --",
+    "mobile:android": "npm run android --workspace=@kizuki/mobile --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0",
+    "npm": ">=10"
+  }
+}

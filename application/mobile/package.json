@@ -1,0 +1,35 @@
+{
+  "name": "@kizuki/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "dev": "react-native start",
+    "start": "react-native start",
+    "ios": "react-native run-ios",
+    "android": "react-native run-android",
+    "pods": "cd ios && pod install",
+    "build": "npm run bundle:ios && npm run bundle:android",
+    "bundle:ios": "react-native bundle --platform ios --entry-file index.js --dev false --bundle-output build/ios/main.jsbundle --assets-dest build/ios",
+    "bundle:android": "react-native bundle --platform android --entry-file index.js --dev false --bundle-output build/android/index.android.bundle --assets-dest build/android",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.88.1",
+    "@react-native/metro-config": "0.88.1",
+    "@react-native/typescript-config": "0.88.1",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

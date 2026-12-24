@@ -1,0 +1,40 @@
+/* Landing page subsets. The original SIL Open Font Licenses are included beside the fonts. */
+@font-face {
+  font-family: 'Kizuki Serif';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./ShipporiMinchoB1-Medium.woff2') format('woff2');
+  unicode-range: U+3000-9FFF, U+FE00-FFFF;
+}
+
+/* Newsreader Latin from @fontsource-variable/newsreader, limited to the 500 weight. */
+@font-face {
+  font-family: 'Kizuki Serif';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./newsreader-latin-normal.woff2') format('woff2');
+  unicode-range: U+0020-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Kizuki Serif';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./newsreader-latin-italic.woff2') format('woff2');
+  unicode-range: U+0020-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Kizuki Sans';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./ZenKakuGothicNew-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Kizuki Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./ZenKakuGothicNew-Bold.woff2') format('woff2');
+}

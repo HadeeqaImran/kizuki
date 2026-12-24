@@ -1,0 +1,211 @@
+.landing-report {
+  --meeting: #8e887b;
+  --busy: #b57812;
+  container-type: inline-size;
+  width: 100%;
+  padding: min(32px, 6.1%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.landing-report__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  line-height: 20px;
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+.landing-report__header h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.landing-report__chart {
+  position: relative;
+  margin: 17px 0 15px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.landing-report__goal {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.landing-report__goal::before {
+  content: '';
+  width: calc(100% - 72px);
+  height: 1px;
+  background: repeating-linear-gradient(to right, var(--ink-3) 0 4px, transparent 4px 9px);
+}
+
+.landing-report__chart dl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 82px 0 6px;
+}
+
+.landing-report__day {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 120px 30px 76px;
+}
+
+.landing-report__day dt {
+  grid-row: 2;
+  align-self: center;
+  min-width: min(30px, 95%);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.landing-report__day .is-busy {
+  background: var(--gold-tint);
+  color: var(--gold-deep);
+}
+
+.landing-report__day dd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-report__day dd:first-of-type {
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.landing-report__value {
+  padding-inline: 2px;
+  background: var(--paper);
+}
+
+.landing-report__day dd::after {
+  content: '';
+  width: min(50%, 27px);
+  height: calc(var(--hours) * 30px);
+  flex-shrink: 0;
+  background: var(--green-mid);
+  border-radius: 5px 5px 0 0;
+}
+
+.landing-report__day .is-on-target { color: var(--green-deep); }
+.landing-report__day .is-on-target::after { background: var(--green); }
+
+.landing-report__day dd:last-of-type {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  font-weight: 500;
+}
+
+.landing-report__day dd:last-of-type::after {
+  height: calc(var(--hours) * 17.5px);
+  background: var(--meeting);
+  border-radius: 0 0 5px 5px;
+}
+
+.landing-report__day .is-busy ~ dd:last-of-type {
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+.landing-report__day .is-busy ~ dd:last-of-type::after { background: var(--busy); }
+
+.landing-report__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.landing-report__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  line-height: 18.5px;
+  font-weight: 700;
+}
+
+.landing-report__legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.landing-report__legend span::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--green);
+}
+
+.landing-report__legend span:nth-child(2)::before { background: var(--meeting); }
+.landing-report__legend span:last-child::before { background: var(--busy); }
+
+.landing-report__next {
+  margin-top: 15px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--green-tint);
+}
+
+.landing-report__next strong {
+  display: block;
+  color: var(--green-deep);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: .1em;
+}
+
+.landing-report__next p {
+  margin: 4px 0 10px;
+  color: var(--ink);
+  font: 500 19px/31px var(--serif);
+  letter-spacing: .04em;
+}
+
+.landing-report__next div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 19px;
+}
+
+.landing-report__next svg { flex: none; }
+
+@container (width < 370px) {
+  .landing-report__header, .landing-report__chart, .landing-report__day dt,
+  .landing-report__legend { font-size: 11px; }
+  .landing-report__header h3 { font-size: 13px; }
+  .landing-report__chart dl { margin-inline: 0 50px; }
+  .landing-report__goal { gap: 4px; }
+  .landing-report__goal::before { width: calc(100% - 46px); }
+  .landing-report__legend { column-gap: 9px; }
+  .landing-report__legend span { gap: 4px; }
+  .landing-report__legend span::before { width: 9px; height: 9px; }
+  .landing-report__next { padding: 15px; font-size: 12px; }
+  .landing-report__next p { font-size: 17px; line-height: 1.65; }
+}

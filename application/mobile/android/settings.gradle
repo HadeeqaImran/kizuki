@@ -1,0 +1,16 @@
+pluginManagement { includeBuild("../../../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+    // Run the workspace's installed CLI from the app directory.
+    def mobile = settings.layout.rootDirectory.dir("..")
+    ex.autolinkLibrariesFromCommand(
+        ["node", "../../node_modules/react-native/cli.js", "config"],
+        mobile.asFile,
+        mobile.files("package.json", "../../package-lock.json", "react-native.config.js")
+    )
+}
+
+rootProject.name = "Kizuki"
+include ":app"
+includeBuild("../../../node_modules/@react-native/gradle-plugin")

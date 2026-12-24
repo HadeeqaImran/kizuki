@@ -1,0 +1,24 @@
+build/
+.metro-health-check*
+*.jsbundle
+
+# Xcode and CocoaPods
+ios/Pods/
+ios/.xcode.env.local
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.ipa
+vendor/bundle/
+.bundle/
+
+# Android Studio and Gradle
+.idea/
+.gradle/
+.cxx/
+.kotlin/
+local.properties
+*.iml
+*.hprof
+*.keystore
+*.jks

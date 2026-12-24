@@ -1,0 +1,49 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+def nodeModules = rootProject.file("../../../node_modules")
+react {
+    root = file("../..")
+    entryFile = file("../../index.js")
+    reactNativeDir = new File(nodeModules, "react-native")
+    codegenDir = new File(nodeModules, "@react-native/codegen")
+    cliFile = new File(nodeModules, "react-native/cli.js")
+    hermesCommand = new File(nodeModules, "hermes-compiler/hermesc/%OS-BIN%/hermesc").absolutePath
+    autolinkLibrariesWithApp()
+}
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.kizuki.diary"
+    defaultConfig {
+        applicationId "com.kizuki.diary"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    // Package the shared fonts as assets/fonts/ alongside their licenses.
+    sourceSets.main.assets.srcDir("../../assets")
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation("io.github.react-native-community:jsc-android:2026004.+")
+    }
+}
