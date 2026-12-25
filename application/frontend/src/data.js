@@ -1,5 +1,15 @@
 export const journalText = `今朝は英語を15分。今日は会議がなかったので、午前中に2時間、新しいお茶のページを仕上げられた。午後は少しぼんやりしてしまったけれど、夕方には気持ちが戻った。今週は火曜と木曜に会議が重なって、思うように進まなかった。来週は、集中できる時間を先に決めておきたい。`
 
+export const week = [
+  { day: '月', name: 'Mon', focus: 2.5, meetings: 2 },
+  { day: '火', name: 'Tue', focus: 1.5, meetings: 3 },
+  { day: '水', name: 'Wed', focus: 3, meetings: 1 },
+  { day: '木', name: 'Thu', focus: 1, meetings: 3.5 },
+  { day: '金', name: 'Fri', focus: 2.5, meetings: 1.5 },
+  { day: '土', name: 'Sat', focus: 3.5, meetings: 0 },
+  { day: '日', name: 'Sun', focus: 2, meetings: 0 },
+]
+
 export const goals = [
   { title: '事業に毎日3時間', value: '16.0', unit: '/ 21 時間', progress: 76, note: '先週より +2.5時間。これまでで一番の週です。' },
   { title: '毎朝15分の英語', value: '5', unit: '/ 7 日', progress: 71, note: '先週は3日。2日増えました。' },

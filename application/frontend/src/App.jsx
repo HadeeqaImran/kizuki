@@ -39,6 +39,7 @@ export default function App() {
   const [loggingOut, setLoggingOut] = useState(false)
   const { user, setSession } = useSession()
   const CurrentPage = pages[page]
+  const home = page === 'home'
   const authPage = page === 'login' || page === 'signup'
   const language = { english, setEnglish }
 
@@ -54,19 +55,23 @@ export default function App() {
   }, [english])
 
   useEffect(() => {
-    document.documentElement.lang = !CurrentPage && english ? 'en' : 'ja'
-    const title = page === 'login' ? (english ? 'Log in' : 'ログイン') : (english ? 'Sign up' : '新規登録')
-    document.title = authPage ? title + ' · KIZUKI' : '気づき — KIZUKI'
-  }, [CurrentPage, page, authPage, english])
+    document.documentElement.lang = (!CurrentPage || home) && english ? 'en' : 'ja'
+    const title = {
+      login: english ? 'Log in' : 'ログイン',
+      signup: english ? 'Sign up' : '新規登録',
+      home: english ? 'Home' : 'ホーム',
+    }[page]
+    document.title = title ? title + ' · KIZUKI' : '気づき — KIZUKI'
+  }, [CurrentPage, page, english, home])
 
   useEffect(() => {
     const themeColor = document.querySelector('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = CurrentPage ? '#f6f2e9' : '#1b1a17'
+    if (themeColor) themeColor.content = CurrentPage && !home ? '#f6f2e9' : '#1b1a17'
     // Section anchors on the landing page share the URL with the app's #/ routes.
     const section = page === 'landing' && document.getElementById(window.location.hash.slice(1))
     if (section) section.scrollIntoView({ behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [page, CurrentPage])
+  }, [page, CurrentPage, home])
 
   useEffect(() => {
     if (authPage && user) window.location.replace('#/' + next)
@@ -94,7 +99,9 @@ export default function App() {
       setToast('')
       setSession(null)
     } catch {
-      setToast('ログアウトできませんでした。通信環境を確認して、もう一度お試しください。')
+      setToast(home && english
+        ? 'Couldn’t log out. Check your connection and try again.'
+        : 'ログアウトできませんでした。通信環境を確認して、もう一度お試しください。')
     } finally {
       setLoggingOut(false)
     }
@@ -112,10 +119,16 @@ export default function App() {
 
   return (
     <div key={user.id} className={`app-shell app-shell--${page}`}>
-      <Sidebar page={page} onNavigate={navigate} user={user} onLogout={logout} loggingOut={loggingOut} />
-      <main className={`main-content main-content--${page}`}>
-        <CurrentPage onNavigate={navigate} notify={setToast} user={user} />
-      </main>
+      {home ? (
+        <HomePage user={user} {...language} onLogout={logout} loggingOut={loggingOut} />
+      ) : (
+        <>
+          <Sidebar page={page} onNavigate={navigate} user={user} onLogout={logout} loggingOut={loggingOut} />
+          <main className={`main-content main-content--${page}`}>
+            <CurrentPage onNavigate={navigate} notify={setToast} user={user} />
+          </main>
+        </>
+      )}
       <div className={`toast ${toast ? 'toast--visible' : ''}`} role="status">{toast}</div>
     </div>
   )

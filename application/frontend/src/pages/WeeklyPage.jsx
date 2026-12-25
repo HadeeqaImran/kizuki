@@ -1,12 +1,7 @@
 import { useState } from 'react'
 import { BarChart3, CalendarDays, Check, Download, Flag, Sparkles } from 'lucide-react'
 import { CoachMark, ExperimentBadge, PageIntro, ProgressRing, SectionLabel, SourceNote } from '../components/UI.jsx'
-
-const days = [
-  { day: '月', focus: 2.5, meetings: 2 }, { day: '火', focus: 1.5, meetings: 3, warning: true },
-  { day: '水', focus: 3, meetings: 1 }, { day: '木', focus: 1, meetings: 3.5, warning: true },
-  { day: '金', focus: 2.5, meetings: 1.5 }, { day: '土', focus: 3.5, meetings: 0 }, { day: '日', focus: 2, meetings: 0 },
-]
+import { week } from '../data.js'
 
 export default function WeeklyPage({ onNavigate, notify }) {
   const [experimentAdded, setExperimentAdded] = useState(false)
@@ -33,7 +28,7 @@ export default function WeeklyPage({ onNavigate, notify }) {
           <div className="chart-legend"><span><i className="legend-green" />事業</span><span><i className="legend-gray" />会議</span><span><i className="legend-gold" />会議 3時間以上</span></div>
           <div className="bar-chart" aria-label="1日ごとの事業時間と会議時間">
             <div className="bar-chart__goal">目標 3h</div>
-            {days.map((item) => <div className="bar-day" key={item.day}><div className="bar-top"><span style={{ height: `${item.focus * 40}px` }}><b>{item.focus.toFixed(1)}</b></span></div><strong className={item.warning ? 'warning' : ''}>{item.day}</strong><div className={`bar-bottom ${item.warning ? 'bar-bottom--warning' : ''}`}><span style={{ height: `${item.meetings * 32}px` }}>{item.meetings ? item.meetings.toFixed(1) : '0'}</span></div></div>)}
+            {week.map((item) => <div className="bar-day" key={item.day}><div className="bar-top"><span style={{ height: `${item.focus * 40}px` }}><b>{item.focus.toFixed(1)}</b></span></div><strong className={item.meetings >= 3 ? 'warning' : ''}>{item.day}</strong><div className={`bar-bottom ${item.meetings >= 3 ? 'bar-bottom--warning' : ''}`}><span style={{ height: `${item.meetings * 32}px` }}>{item.meetings ? item.meetings.toFixed(1) : '0'}</span></div></div>)}
           </div>
         </article>
         <article className="noticed-card">

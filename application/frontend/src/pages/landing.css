@@ -1,4 +1,4 @@
-.lp, .auth-page {
+.lp, .auth-page, .page--home {
   --serif: 'Kizuki Serif', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
   --night: #1b1a17;
   --cream: #ede7da;
@@ -62,27 +62,27 @@ html:has(.lp :focus-visible) { scroll-behavior: auto; }
   font-size: 14px;
   font-weight: 700;
 }
-:is(.lp, .auth-cover) .brand {
+:is(.lp, .auth-cover, .home-header) .brand {
   --blue: #9db9d6;
   --red: #e58a70;
   gap: 9px;
   padding: 0;
   text-align: left;
 }
-:is(.lp, .auth-cover) .brand__jp {
+:is(.lp, .auth-cover, .home-header) .brand__jp {
   font: 500 20px/1.2 var(--serif);
   letter-spacing: .04em;
   -webkit-text-stroke: .4px;
 }
-:is(.lp, .auth-cover) .brand__en {
+:is(.lp, .auth-cover, .home-header) .brand__en {
   display: block;
   margin-top: 2px;
   color: var(--faint);
   font: 700 10px/1.2 'Kizuki Sans', sans-serif;
   letter-spacing: .23em;
 }
-:is(.lp, .auth-cover) .enso::before { transform: rotate(-15deg); }
-:is(.lp, .auth-cover) .enso span { right: 4px; top: 36%; }
+:is(.lp, .auth-cover, .home-header) .enso::before { transform: rotate(-15deg); }
+:is(.lp, .auth-cover, .home-header) .enso span { right: 4px; top: 36%; }
 .language-switch {
   display: flex;
   align-items: center;
@@ -478,9 +478,9 @@ html:has(.lp :focus-visible) { scroll-behavior: auto; }
   }
   .lp-hero::before { inset: 9px; }
   .lp-header { font-size: 12px; top: clamp(18px, 3.4svh, 34px); }
-  :is(.lp, .auth-cover) .brand { gap: 5px; }
-  :is(.lp, .auth-cover) .brand__jp { font-size: 17px; }
-  :is(.lp, .auth-cover) .brand__en { font-size: 9px; }
+  :is(.lp, .auth-cover, .home-header) .brand { gap: 5px; }
+  :is(.lp, .auth-cover, .home-header) .brand__jp { font-size: 17px; }
+  :is(.lp, .auth-cover, .home-header) .brand__en { font-size: 9px; }
   .language-switch { gap: 0; margin-right: 1px; font-size: 12px; }
   .language-switch button { padding-inline: 6px; }
   .lp .lp-login { padding-inline: 10px; }

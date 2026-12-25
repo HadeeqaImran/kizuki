@@ -1,15 +1,6 @@
 import { Calendar } from 'lucide-react'
+import { week } from '../data.js'
 import './landing-report.css'
-
-const week = [
-  { day: '月', name: 'Mon', focus: 2.5, meetings: 2 },
-  { day: '火', name: 'Tue', focus: 1.5, meetings: 3 },
-  { day: '水', name: 'Wed', focus: 3, meetings: 1 },
-  { day: '木', name: 'Thu', focus: 1, meetings: 3.5 },
-  { day: '金', name: 'Fri', focus: 2.5, meetings: 1.5 },
-  { day: '土', name: 'Sat', focus: 3.5, meetings: 0 },
-  { day: '日', name: 'Sun', focus: 2, meetings: 0 },
-]
 
 export default function LandingReport({ english = false }) {
   const focusLabel = english ? 'Business hours' : '事業の時間'
